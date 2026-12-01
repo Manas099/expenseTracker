@@ -2,6 +2,9 @@ import React from 'react'
 import {Search,Sun,Moon} from "lucide-react"
 import { useContext } from 'react'
 import ThemeDataContext from '../context/Themecontext'
+import { useTheme } from "../context/ThemeContext";
+
+const { theme, toggleTheme } = useTheme();
 
 
 const Navbar = (props) => {

@@ -1,6 +1,5 @@
 import React from 'react'
-import Donut from './Charts/Donut'
-import Bar from './Charts/Bar'
+
 const Dashboard = () => {
   return (
     <div>
@@ -27,10 +26,8 @@ const Dashboard = () => {
     </div>
     <div className='grid grid-cols-1 lg:grid-cols-2 gap-6 wrap mt-5 ml-5'>
       <div>
-      <Donut/>
       </div>
        <div>
-        <Bar/>
       </div>
       </div>
     </div>

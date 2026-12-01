@@ -1,15 +1,27 @@
-import { useState } from "react"
-import { createContext } from "react"
+import React, { createContext, useContext, useEffect, useState } from "react";
 
-const ThemeDataContext = createContext('light')
+const ThemeContext = createContext();
 
-// const ThemeContext = (props) =>{
+export const ThemeProvider = ({ children }) => {
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("theme") || "light";
+  });
 
-//     return (
-//         <div>
-//                 {props.children}
-//         </div>
-//     )
-// }
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
 
-export default ThemeDataContext
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
+
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+};
+
+export const useTheme = () => useContext(ThemeContext);

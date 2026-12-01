@@ -1,0 +1,22 @@
+/* Light Theme */
+:root {
+  --bg-color: #f8fafc;
+  --card-color: #ffffff;
+  --text-color: #111827;
+  --border-color: #e5e7eb;
+}
+
+/* Dark Theme */
+.dark {
+  --bg-color: #0f172a;
+  --card-color: #1e293b;
+  --text-color: #f1f5f9;
+  --border-color: #334155;
+}
+
+/* Apply theme */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}

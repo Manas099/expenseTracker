@@ -25,7 +25,7 @@ return updatedTransactions
 })
 }
   return (
-    <><div className='flex justify-between items-center bg-white h-16  shadow-md'>
+    <><div className="flex justify-between items-center bg-white dark:bg-slate-800 text-gray-900 dark:text-white h-16 shadow-md">
       <div className='pl-5 pt-5 text-xl  w-50'>
         <h1>Transaction</h1>
       </div>
@@ -44,7 +44,11 @@ return updatedTransactions
     </div>
     </div>
     <div>
-      <input type="text" placeholder='Search Description' className='border-2 placeholder-white border-gray-300 rounded-md p-2 m-5 w-70' />
+    <input
+      type="text"
+      placeholder="Search Description"
+      className="border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white placeholder-gray-400 rounded-md p-2 m-5 w-70"
+    />
       <select className='border-2 text-white border-gray-300 rounded-md p-2 m-5 w-70'>
         <option value='all'>All Categories</option>
       </select>

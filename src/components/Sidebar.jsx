@@ -3,8 +3,7 @@ import {LayoutDashboard, ScanLine, Wallet} from "lucide-react"
 import {Link} from "react-router-dom"
 const Sidebar = () => {
   return (
-    <aside className='text-white w-70 bg-blue-400'>
-        <Link to="/dashboard" className="pb-4 pl-4 pt-10 flex items-center gap-2">
+<aside className="w-70 bg-white dark:bg-slate-800 text-gray-800 dark:text-white border-r border-gray-200 dark:border-slate-700 transition-colors duration-300">        <Link to="/dashboard" className="pb-4 pl-4 pt-10 flex items-center gap-2">
          <LayoutDashboard />
          <h1>Dashboard</h1>
       </Link>

@@ -12,7 +12,7 @@ function Card ({ label, used=0, total=0, unit = '' }) {
   return (
     <>
   <div>
-      <div className='w-75 h-75 mt-20 ml-10 pl-10 pt-10 bg-white border rounded-lg'><div className='text-[30px] mb-20'>
+<div className="w-75 h-75 mt-20 ml-10 pl-10 pt-10 bg-white dark:bg-slate-800 text-gray-900 dark:text-white border border-gray-200 dark:border-slate-700 rounded-lg transition-colors duration-300">        <div className='text-[30px] mb-20'>
       <h1>Food & Dinning </h1>
     </div>
         <div className="flex text-black">

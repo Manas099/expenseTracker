@@ -46,82 +46,98 @@ export function AddTransactionDialog({ open, onOpenChange, onAdd }) {
           </DialogHeader>
 
           <FieldGroup>
-            <Field>
-            <Label htmlFor="date" className="text-gray-800 dark:text-gray-200">                 
-                   Date</Label>             
-                 <Input
-                  id="date"
-                  name="date"
-                  type="date"
-                  required
-                  className="bg-white dark:bg-slate-800 text-gray-900 dark:text-white border-gray-300 dark:border-slate-600"
-                />
-            </Field>
-            <Field>
-  <Label htmlFor="category" className="text-gray-800 dark:text-gray-200">
-    Category
-  </Label>
 
-  <select
-    id="category"
-    name="category"
-    required
-    className="w-full h-10 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white px-3 text-sm outline-none"
-  >
-    <option value="" className="bg-white text-black">
-      Select category
-    </option>
+  {/* Date */}
+  <Field>
+    <Label htmlFor="date" className="text-gray-800 dark:text-gray-200">
+      Date
+    </Label>
 
-    {CATEGORIES.map((cat) => (
-      <option
-        key={cat}
-        value={cat}
-        className="bg-white text-gray-900"
-      >
-        {cat}
-      </option>
-    ))}
-  </select>
-</Field>
-            <Field>
-              <Label htmlFor="description" className="text-gray-800 dark:text-gray-200">Description</Label>
-              <Input
-                 id="description"
-                 name="description"
-                 placeholder="e.g. Grocery shopping"
-                 required
-                 className="bg-white dark:bg-slate-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 border-gray-300 dark:border-slate-600"
-                 />
-            </Field>
+    <Input
+      id="date"
+      name="date"
+      type="date"
+      required
+      className="bg-white dark:bg-slate-800 text-gray-900 dark:text-white border-gray-300 dark:border-slate-600"
+    />
+  </Field>
 
-            <Field>
-              <Label htmlFor="category" className="text-gray-800 dark:text-gray-200">Category</Label>
-              <select
-                id="category"
-                name="category"
-                required
-                className="w-full h-9 rounded-md border border-input bg-white px-3 text-sm shadow-xs dark:bg-input/30"
-              >
-                <option value="">Select category</option>
-                {CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>{cat}</option>
-                ))}
-              </select> 
-            </Field>
+  {/* Transaction Type */}
+  <Field>
+    <Label htmlFor="type" className="text-gray-800 dark:text-gray-200">
+      Transaction Type
+    </Label>
 
-            <Field>
-              <Label htmlFor="amount" className="text-gray-800 dark:text-gray-200">Amount</Label>
-              <Input
-                  id="amount"
-                  name="amount"
-                  type="number"
-                  step="0.01"
-                  placeholder="0.00"
-                  required
-                  className="bg-white dark:bg-slate-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 border-gray-300 dark:border-slate-600"
-               />
-            </Field>
-          </FieldGroup>
+    <select
+      id="type"
+      name="type"
+      required
+      className="w-full h-10 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white px-3 text-sm outline-none"
+    >
+      <option value="Credit">Credit</option>
+      <option value="Debit">Debit</option>
+    </select>
+  </Field>
+
+  {/* Description */}
+  <Field>
+    <Label htmlFor="description" className="text-gray-800 dark:text-gray-200">
+      Description
+    </Label>
+
+    <Input
+      id="description"
+      name="description"
+      placeholder="e.g. Grocery shopping"
+      required
+      className="bg-white dark:bg-slate-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 border-gray-300 dark:border-slate-600"
+    />
+  </Field>
+
+  {/* Category - only one */}
+  <Field>
+    <Label htmlFor="category" className="text-gray-800 dark:text-gray-200">
+      Category
+    </Label>
+
+    <select
+      id="category"
+      name="category"
+      required
+      className="w-full h-10 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white px-3 text-sm outline-none"
+    >
+      <option value="">Select category</option>
+
+      {CATEGORIES.map((cat) => (
+        <option
+          key={cat}
+          value={cat}
+          className="bg-white text-gray-900"
+        >
+          {cat}
+        </option>
+      ))}
+    </select>
+  </Field>
+
+  {/* Amount */}
+  <Field>
+    <Label htmlFor="amount" className="text-gray-800 dark:text-gray-200">
+      Amount
+    </Label>
+
+    <Input
+      id="amount"
+      name="amount"
+      type="number"
+      step="0.01"
+      placeholder="0.00"
+      required
+      className="bg-white dark:bg-slate-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 border-gray-300 dark:border-slate-600"
+    />
+  </Field>
+
+</FieldGroup>
 
           <DialogFooter>
             <DialogClose render={<Button variant="outline">Cancel</Button>} />
